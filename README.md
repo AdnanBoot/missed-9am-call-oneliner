@@ -12,4 +12,4 @@ One funny, believable line for missing a 9 AM call — entry for [Missed the 9 A
 python3 main.py
 ```
 
-Writes one 98-character excuse to `/output/entry.txt`.
+Writes one 118-character excuse to `/output/entry.txt`.

@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Missed the 9 AM Call — one-line excuse entry (stdlib only).
+"""Missed the 9 AM Call? Best One-Line Excuse Wins.
 
-Writes a single funny, believable excuse line to /output/entry.txt.
-Gate: UTF-8 text, 1 to 120 characters, not only whitespace.
+Writes one funny, believable excuse for missing a 9 AM call to
+/output/entry.txt. Stdlib only, no network, no input files.
 """
 
 import os
 
-LINE = "I was on the call the whole time \u2014 my laptop just attended as a very convincing still photo of me."
+EXCUSE = (
+    "Sorry \u2014 my toddler unplugged the router and hid it in the laundry "
+    "basket; I've been negotiating its return since 8:55."
+)
 
 
 def main():
-    assert 1 <= len(LINE) <= 120, "line must be 1-120 characters"
+    line = EXCUSE.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("excuse must be a single line")
+    if not 1 <= len(line) <= 120:
+        raise ValueError(f"excuse is {len(line)} chars, gate needs 1-120")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
