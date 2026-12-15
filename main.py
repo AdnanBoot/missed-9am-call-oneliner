@@ -1,28 +1,22 @@
 #!/usr/bin/env python3
 """Missed the 9 AM Call? Best One-Line Excuse Wins.
 
-Writes one funny, believable excuse for missing a 9 AM call to
-/output/entry.txt. Stdlib only, no network, no input files.
+Writes one funny, believable excuse for missing the 9 AM call to
+/output/entry.txt: a single line, UTF-8, 1-120 characters.
 """
 
 import os
 
-EXCUSE = (
-    "Sorry \u2014 my toddler unplugged the router and hid it in the laundry "
-    "basket; I've been negotiating its return since 8:55."
-)
-
+EXCUSE = "My cat sat on my laptop, muted the call, then stared into the camera like it was the one running the meeting."
 
 def main():
     line = EXCUSE.strip()
-    if "\n" in line or "\r" in line:
-        raise ValueError("excuse must be a single line")
-    if not 1 <= len(line) <= 120:
-        raise ValueError(f"excuse is {len(line)} chars, gate needs 1-120")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-
+    assert 1 <= len(line) <= 120, f"excuse is {len(line)} chars"
+    assert "\n" not in line, "excuse must be a single line"
+    path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(line)
 
 if __name__ == "__main__":
     main()
